@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a8a">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidyaSetu - Ultimate EdTech Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* --- DARK MODE STYLES --- */
+        body.dark-mode {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        body.dark-mode .top-bar, 
+        body.dark-mode .sidebar, 
+        body.dark-mode .card, 
+        body.dark-mode .admin-form {
+            background: #1e293b;
+            color: #f8fafc;
+            border-color: #334155;
+        }
+        body.dark-mode .card-title, 
+        body.dark-mode .section-header, 
+        body.dark-mode .app-title {
+            color: #f8fafc !important;
+        }
+        body.dark-mode .card-sub, 
+        body.dark-mode .empty-text {
+            color: #94a3b8;
+        }
+        body.dark-mode .admin-form input, 
+        body.dark-mode .admin-form select,
+        body.dark-mode .admin-form textarea {
+            background: #0f172a;
+            color: #fff;
+            border-color: #334155;
+        }
+        body.dark-mode .sidebar-menu li {
+            color: #cbd5e1;
+            border-bottom-color: #334155;
+        }
+        body.dark-mode .sidebar-menu li:hover {
+            background: #334155;
+            color: #38bdf8;
+        }
+
+        /* --- AUTH SCREENS --- */
+        #auth-container {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-group input::placeholder, .input-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ffffff;
+            border: none;
+            border-radius: 30px;
+            color: #1e3a8a;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-top: 10px;
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .admin-login-toggle {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        /* --- COMMON APP LAYOUT --- */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            background: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-icon-btn, .theme-toggle-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #1e293b;
+        }
+        body.dark-mode .menu-icon-btn, body.dark-mode .theme-toggle-btn {
+            color: #f8fafc;
+        }
+
+        .mode-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-admin { background: #fee2e2; color: #b91c1c; }
+        .badge-student { background: #dcfce7; color: #15803d; }
+
+        /* Announcement Banner */
+        .announcement-banner {
+            background: #fef08a;
+            color: #854d0e;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 1px solid #fde047;
+            display: none;
+        }
+        body.dark-mode .announcement-banner {
+            background: #422006;
+            color: #fef08a;
+            border-bottom-color: #713f12;
+        }
+
+        /* Sidebar Drawer */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background: #ffffff;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px 20px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 15px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu li {
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sidebar-menu li:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .section-header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Forms Styling */
+        .admin-form {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .admin-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        body.dark-mode .admin-form label {
+            color: #94a3b8;
+        }
+
+        .admin-form input, .admin-form select, .admin-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+            color: #333;
+        }
+
+        .form-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .card-sub {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-manage {
+            background: #eff6ff;
+            color: #2563eb;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        body.dark-mode .btn-manage {
+            background: #1e3a8a;
+            color: #93c5fd;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            float: right;
+        }
+
+        /* Video Player Frame */
+        .video-player {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        iframe, video {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+            border: none;
+            display: block;
+        }
+
+        .empty-text {
+            text-align: center;
+            color: #94a3b8;
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-container">
+        <div class="auth-card">
+            <!-- Student Login Form -->
+            <div id="form-student-login">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14C4 9.58172 8.47715 6 12 6C15.5228 6 20 9.58172 20 14" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 18V10M12 18C10 18 6 16 4 16V8C6 8 10 10 12 10M12 18C14 18 18 16 20 16V8C18 8 14 10 12 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 style="margin: 0; color: #ffffff; font-weight: 800; font-size: 24px;">Vidya<span style="color: #4ade80;">Setu</span></h2>
+                </div>
+                <div class="input-group">
+                    <label>Mobile Number or Email</label>
+                    <input type="text" id="stuLoginEmail" placeholder="Enter your email/phone">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="stuLoginPass" placeholder="******">
+                </div>
+                <button class="auth-btn" onclick="loginStudent()">LOGIN</button>
+                <div class="switch-auth" onclick="toggleAuthMode('register')">New student? Register here</div>
+            </div>
+
+            <!-- Student Register Form -->
+            <div id="form-student-register" class="hidden">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14C4 9.58172 8.47715 6 12 6C15.5228 6 20 9.58172 20 14" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 18V10M12 18C10 18 6 16 4 16V8C6 8 10 10 12 10M12 18C14 18 18 16 20 16V8C18 8 14 10 12 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 style="margin: 0; color: #ffffff; font-weight: 800; font-size: 24px;">Vidya<span style="color: #4ade80;">Setu</span></h2>
+                </div>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="stuRegName" placeholder="Enter your name">
+                </div>
+                <div class="input-group">
+                    <label>Email or Mobile</label>
+                    <input type="text" id="stuRegEmail" placeholder="Enter email/phone">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="stuRegPass" placeholder="Create password">
+                </div>
+                <button class="auth-btn" style="background: #16a34a; color: white;" onclick="registerStudent()">SIGN UP</button>
+                <div class="switch-auth" onclick="toggleAuthMode('login')">Already have an account? Login</div>
+            </div>
+
+            <!-- Admin Login Form -->
+            <div id="form-admin-login" class="hidden">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14C4 9.58172 8.47715 6 12 6C15.5228 6 20 9.58172 20 14" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 18V10M12 18C10 18 6 16 4 16V8C6 8 10 10 12 10M12 18C14 18 18 16 20 16V8C18 8 14 10 12 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 style="margin: 0; color: #fee2e2; font-weight: 800; font-size: 22px;">Vidya<span style="color: #ffffff;">Setu</span> Admin</h2>
+                </div>
+                <div class="input-group">
+                    <label>Admin ID</label>
+                    <input type="text" id="adminUser" placeholder="Admin username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPass" placeholder="******">
+                </div>
+                <button class="auth-btn" style="background: #b91c1c; color: white;" onclick="loginAdmin()">LOGIN AS ADMIN</button>
+                <div class="switch-auth" onclick="toggleAuthMode('student')">Back to Student Login</div>
+            </div>
+
+            <div class="admin-login-toggle" id="adminToggleText" onclick="toggleAuthMode('admin')">🔐 Are you an Admin? Click here</div>
+        </div>
+    </div>
+
+
+    <!-- ADMIN APP CONTAINER -->
+    <div id="admin-container" class="app-container">
+        <div class="top-bar">
+            <div class="nav-left">
+                <button class="menu-icon-btn" onclick="toggleSidebar('admin-sidebar', 'admin-overlay')">☰</button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14C4 9.58172 8.47715 6 12 6C15.5228 6 20 9.58172 20 14" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 18V10M12 18C10 18 6 16 4 16V8C6 8 10 10 12 10M12 18C14 18 18 16 20 16V8C18 8 14 10 12 10" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span style="font-size: 16px; font-weight: 700; color: #1e3a8a;">Vidya<span style="color: #16a34a;">Setu</span> Admin</span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+                <div class="mode-badge badge-admin">ADMIN</div>
+            </div>
+        </div>
+
+        <div class="sidebar-overlay" id="admin-overlay" onclick="toggleSidebar('admin-sidebar', 'admin-overlay')"></div>
+        <div class="sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <h3>🛠️ Admin Menu</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li onclick="switchAdminTab('tab-create-batch')">➕ Create Batch</li>
+                <li onclick="switchAdminTab('tab-batches-list')">🎓 View Batches</li>
+                <li onclick="switchAdminTab('tab-admin-live')">🔴 Manage Live Classes</li>
+                <li onclick="switchAdminTab('tab-admin-test')">📝 Create Test / Quiz</li>
+                <li onclick="switchAdminTab('tab-admin-broadcast')">📢 Post Announcement</li>
+                <li onclick="switchAdminTab('tab-admin-doubts')">💬 Manage Doubts</li>
+                <li onclick="switchAdminTab('tab-admin-polls')">📊 Create Poll</li>
+                <li onclick="location.reload()">🔒 Logout</li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <!-- 1. Create Batch -->
+            <div id="tab-create-batch" class="admin-tab-content">
+                <div class="section-header">Create a New Batch</div>
+                <div class="admin-form">
+                    <label>Batch Name</label>
+                    <input type="text" id="batchNameInput" placeholder="e.g. Physics Mastery">
+                    <label>Subject</label>
+                    <input type="text" id="batchSubjectInput" placeholder="e.g. Mechanics">
+                    <label>Price</label>
+                    <input type="text" id="batchPriceInput" placeholder="FREE">
+                    <button class="form-btn" onclick="addNewBatch()">Publish Batch</button>
+                </div>
+            </div>
+
+            <!-- 2. Batches List -->
+            <div id="tab-batches-list" class="admin-tab-content hidden">
+                <div class="section-header">All Batches</div>
+                <div id="adminBatchesContainer"></div>
+            </div>
+
+            <!-- 2.5 Batch Details -->
+            <div id="tab-batch-detail" class="admin-tab-content hidden">
+                <div class="section-header">
+                    <span id="detailBatchTitle">Batch Content</span>
+                    <button class="btn-manage" onclick="switchAdminTab('tab-batches-list')">← Back</button>
+                </div>
+                <div class="admin-form">
+                    <input type="hidden" id="currentBatchIndex">
+                    <label>Video Lecture Title & Link</label>
+                    <input type="text" id="lecTitleInput" placeholder="Lecture Title">
+                    <input type="text" id="lecLinkInput" placeholder="YouTube or MP4 Link">
+                    <button class="form-btn" onclick="addLectureToBatch()">Add Video</button>
+                </div>
+                <div class="admin-form">
+                    <label>PDF Notes Title & Link</label>
+                    <input type="text" id="noteTitleInput" placeholder="Notes Title">
+                    <input type="text" id="noteLinkInput" placeholder="PDF URL">
+                    <button class="form-btn" style="background: #16a34a;" onclick="addNoteToBatch()">Add Notes</button>
+                </div>
+                <div id="adminBatchContentContainer"></div>
+            </div>
+
+            <!-- 3. Admin Live Classes -->
+            <div id="tab-admin-live" class="admin-tab-content hidden">
+                <div class="section-header">Schedule Live Class</div>
+                <div class="admin-form">
+                    <label>Live Class Topic</label>
+                    <input type="text" id="liveTitleInput" placeholder="e.g. Vectors Doubt Session">
+                    <label>Timing (e.g. Today, 5:00 PM)</label>
+                    <input type="text" id="liveTimeInput" placeholder="Timing">
+                    <label>Stream / Video URL</label>
+                    <input type="text" id="liveLinkInput" placeholder="Streaming Link">
+                    <button class="form-btn" style="background: #dc2626;" onclick="addNewLive()">Schedule Live</button>
+                </div>
+                <div id="adminLiveContainer"></div>
+            </div>
+
+            <!-- 4. Admin Test Creator -->
+            <div id="tab-admin-test" class="admin-tab-content hidden">
+                <div class="section-header">Create Quiz / Test</div>
+                <div class="admin-form">
+                    <label>Test Title</label>
+                    <input type="text" id="testTitleInput" placeholder="e.g. Chapter 1 MCQ Test">
+                    <label>Question</label>
+                    <input type="text" id="qText" placeholder="Question statement">
+                    <label>Option A</label>
+                    <input type="text" id="qOptA">
+                    <label>Option B</label>
+                    <input type="text" id="qOptB">
+                    <label>Option C</label>
+                    <input type="text" id="qOptC">
+                    <label>Option D</label>
+                    <input type="text" id="qOptD">
+                    <label>Correct Option (A, B, C, or D)</label>
+                    <input type="text" id="qCorrect" placeholder="e.g. A">
+                    <button class="form-btn" style="background: #7c3aed;" onclick="addNewTest()">Save Test & Question</button>
+                </div>
+                <div id="adminTestContainer"></div>
+            </div>
+
+            <!-- 5. Admin Broadcast Announcement -->
+            <div id="tab-admin-broadcast" class="admin-tab-content hidden">
+                <div class="section-header">Send Announcement to Students</div>
+                <div class="admin-form">
+                    <label>Announcement Message</label>
+                    <textarea id="broadcastInput" rows="3" placeholder="e.g. Special Physics class tonight at 8 PM!"></textarea>
+                    <button class="form-btn" style="background: #ca8a04;" onclick="postAnnouncement()">Broadcast Now</button>
+                </div>
+                <div id="adminBroadcastContainer"></div>
+            </div>
+
+            <!-- 6. Admin Doubts Management -->
+            <div id="tab-admin-doubts" class="admin-tab-content hidden">
+                <div class="section-header">Student Doubts & Discussion</div>
+                <div id="adminDoubtsContainer"></div>
+            </div>
+
+            <!-- 7. Admin Polls Management -->
+            <div id="tab-admin-polls" class="admin-tab-content hidden">
+                <div class="section-header">Create Interactive Poll</div>
+                <div class="admin-form">
+                    <label>Poll Question</label>
+                    <input type="text" id="pollQuestionInput" placeholder="e.g. Which subject is your favorite?">
+                    <label>Option 1</label>
+                    <input type="text" id="pollOpt1" placeholder="Option A">
+                    <label>Option 2</label>
+                    <input type="text" id="pollOpt2" placeholder="Option B">
+                    <label>Option 3</label>
+                    <input type="text" id="pollOpt3" placeholder="Option C">
+                    <button class="form-btn" style="background: #0284c7;" onclick="addNewPoll()">Publish Poll</button>
+                </div>
+                <div id="adminPollsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- STUDENT APP CONTAINER -->
+    <div id="student-container" class="app-container">
+        <!-- Announcement Marquee Banner -->
+        <div id="studentAnnouncementBanner" class="announcement-banner"></div>
+
+        <div class="top-bar">
+            <div class="nav-left">
+                <button class="menu-icon-btn" onclick="toggleSidebar('student-sidebar', 'student-overlay')">☰</button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14C4 9.58172 8.47715 6 12 6C15.5228 6 20 9.58172 20 14" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 18V10M12 18C10 18 6 16 4 16V8C6 8 10 10 12 10M12 18C14 18 18 16 20 16V8C18 8 14 10 12 10" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span style="font-size: 16px; font-weight: 700; color: #1e3a8a;">Vidya<span style="color: #16a34a;">Setu</span></span>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+                <div class="mode-badge badge-student" id="studentProfileBadge">STUDENT</div>
+            </div>
+        </div>
+
+        <div class="sidebar-overlay" id="student-overlay" onclick="toggleSidebar('student-sidebar', 'student-overlay')"></div>
+        <div class="sidebar" id="student-sidebar">
+            <div class="sidebar-header">
+                <h3>📚 VidyaSetu Learning</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li onclick="switchStudentTab('student-home')">🏠 My Batches</li>
+                <li onclick="switchStudentTab('student-live-tab')">🔴 Live Classes</li>
+                <li onclick="switchStudentTab('student-test-tab')">📝 Test Series & Quizzes</li>
+                <li onclick="switchStudentTab('student-doubts-tab')">💬 Doubts & Discussion</li>
+                <li onclick="switchStudentTab('student-progress-tab')">📊 My Score Tracker</li>
+                <li onclick="switchStudentTab('student-timer-tab')">⏱️ Study Timer</li>
+                <li onclick="switchStudentTab('student-bookmarks-tab')">⭐ My Bookmarks</li>
+                <li onclick="switchStudentTab('student-polls-tab')">📊 Polls & Voting</li>
+                <li onclick="location.reload()">🔒 Logout</li>
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <!-- Student Home / Batches -->
+            <div id="student-home" class="student-tab-content">
+                <div class="section-header">Available Batches</div>
+                <div id="studentBatchesContainer"></div>
+            </div>
+
+            <!-- Student Single Batch View -->
+            <div id="student-batch-view" class="student-tab-content hidden">
+                <div class="section-header">
+                    <span id="studentBatchTitle">Batch Details</span>
+                    <button class="btn-manage" onclick="switchStudentTab('student-home')">← Back</button>
+                </div>
+                <div id="studentBatchContentContainer"></div>
+            </div>
+
+            <!-- Student Live Classes View -->
+            <div id="student-live-tab" class="student-tab-content hidden">
+                <div class="section-header">Active & Scheduled Live Classes</div>
+                <div id="studentLiveContainer"></div>
+            </div>
+
+            <!-- Student Test Series View -->
+            <div id="student-test-tab" class="student-tab-content hidden">
+                <div class="section-header">Quizzes & Tests</div>
+                <div id="studentTestContainer"></div>
+            </div>
+
+            <!-- Quiz Play Screen -->
+            <div id="student-quiz-play" class="student-tab-content hidden">
+                <div class="section-header">
+                    <span id="quizPlayTitle">Quiz</span>
+                    <button class="btn-manage" onclick="switchStudentTab('student-test-tab')">Quit Quiz</button>
+                </div>
+                <div id="quizQuestionBox"></div>
+            </div>
+
+            <!-- Student Doubts Tab -->
+            <div id="student-doubts-tab" class="student-tab-content hidden">
+                <div class="section-header">Ask Your Doubt</div>
+                <div class="admin-form">
+                    <label>Write your doubt</label>
+                    <textarea id="studentDoubtInput" rows="3" placeholder="Ask anything about physics, chemistry, etc."></textarea>
+                    <button class="form-btn" onclick="submitDoubt()">Post Doubt</button>
+                </div>
+                <div class="section-header" style="margin-top:20px;">Discussion & Answers</div>
+                <div id="studentDoubtsContainer"></div>
+            </div>
+
+            <!-- Student Score / Progress Tracker -->
+            <div id="student-progress-tab" class="student-tab-content hidden">
+                <div class="section-header">My Test Performance & Score History</div>
+                <div id="studentProgressContainer"></div>
+            </div>
+
+            <!-- Student Study Timer / Pomodoro Tracker -->
+            <div id="student-timer-tab" class="student-tab-content hidden">
+                <div class="section-header">⏱️ Study Focus Timer</div>
+                <div class="admin-form" style="text-align: center; padding: 30px 20px;">
+                    <div id="timerDisplay" style="font-size: 48px; font-weight: 800; color: #2563eb; margin-bottom: 20px;">25:00</div>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                        <button class="form-btn" style="width: 120px; background: #16a34a;" onclick="startTimer()">Start</button>
+                        <button class="form-btn" style="width: 120px; background: #ca8a04;" onclick="pauseTimer()">Pause</button>
+                        <button class="form-btn" style="width: 120px; background: #dc2626;" onclick="resetTimer()">Reset</button>
+                    </div>
+                    <div class="card-sub">Total Focused Study Sessions: <span id="sessionCount" style="font-weight: bold; color: #16a34a;">0</span></div>
+                </div>
+            </div>
+
+            <!-- Student Bookmarks Tab -->
+            <div id="student-bookmarks-tab" class="student-tab-content hidden">
+                <div class="section-header">⭐ Saved Bookmarks & Favorites</div>
+                <div id="studentBookmarksContainer"></div>
+            </div>
+
+            <!-- Student Polls Tab -->
+            <div id="student-polls-tab" class="student-tab-content hidden">
+                <div class="section-header">📊 Active Polls & Voting</div>
+                <div id="studentPollsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- THEME ENGINE ---
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            let isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('vidya_dark_mode', isDark);
+            document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.innerText = isDark ? '☀️' : '🌙');
+        }
+
+        if(localStorage.getItem('vidya_dark_mode') === 'true') {
+            document.body.classList.add('dark-mode');
+            document.querySelectorAll('.theme-toggle-btn').forEach(btn => btn.innerText = '☀️');
+        }
+
+        // --- AUTH LOGIC ---
+        function toggleAuthMode(mode) {
+            document.getElementById('form-student-login').classList.add('hidden');
+            document.getElementById('form-student-register').classList.add('hidden');
+            document.getElementById('form-admin-login').classList.add('hidden');
+            document.getElementById('adminToggleText').style.display = 'block';
+
+            if(mode === 'login') {
+                document.getElementById('form-student-login').classList.remove('hidden');
+            } else if(mode === 'register') {
+                document.getElementById('form-student-register').classList.remove('hidden');
+            } else if(mode === 'admin') {
+                document.getElementById('form-admin-login').classList.remove('hidden');
+                document.getElementById('adminToggleText').style.display = 'none';
+            }
+        }
+
+        function registerStudent() {
+            const name = document.getElementById('stuRegName').value;
+            const email = document.getElementById('stuRegEmail').value;
+            const pass = document.getElementById('stuRegPass').value;
+
+            if(!name || !email || !pass) { alert('Please fill all details'); return; }
+
+            let students = JSON.parse(localStorage.getItem('admin_students')) || [];
+            students.push({ name, email, pass });
+            localStorage.setItem('admin_students', JSON.stringify(students));
+
+            alert('Registration Successful! Please login.');
+            toggleAuthMode('login');
+        }
+
+        function loginStudent() {
+            const email = document.getElementById('stuLoginEmail').value;
+            const pass = document.getElementById('stuLoginPass').value;
+
+            let students = JSON.parse(localStorage.getItem('admin_students')) || [];
+            let found = students.find(s => s.email === email && s.pass === pass);
+
+            if(found || (email === 'student' && pass === '123')) {
+                let name = found ? found.name : 'Student';
+                localStorage.setItem('current_student', name);
+                document.getElementById('auth-container').style.display = 'none';
+                document.getElementById('student-container').style.display = 'flex';
+                document.getElementById('studentProfileBadge').innerText = name.toUpperCase();
+                loadStudentData();
+            } else {
+                alert('Invalid Credentials! (Use email: student, pass: 123 for testing)');
+            }
+        }
+
+        function loginAdmin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if(user === 'admin' && pass === 'admin123') {
+                document.getElementById('auth-container').style.display = 'none';
+                document.getElementById('admin-container').style.display = 'flex';
+                loadAdminData();
+            } else {
+                alert('Wrong Admin ID or Password! (Use admin / admin123)');
+            }
+        }
+
+        // --- NAVIGATION HELPERS ---
+        function toggleSidebar(sidebarId, overlayId) {
+            document.getElementById(sidebarId).classList.toggle('active');
+            document.getElementById(overlayId).classList.toggle('active');
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            if(tabId === 'tab-admin-doubts') renderAdminDoubts();
+            if(tabId === 'tab-admin-polls') renderAdminPolls();
+            let sidebar = document.getElementById('admin-sidebar');
+            let overlay = document.getElementById('admin-overlay');
+            if(sidebar.classList.contains('active')) { sidebar.classList.remove('active'); overlay.classList.remove('active'); }
+        }
+
+        function switchStudentTab(tabId) {
+            document.querySelectorAll('.student-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            if(tabId === 'student-doubts-tab') renderStudentDoubts();
+            if(tabId === 'student-progress-tab') renderStudentProgress();
+            if(tabId === 'student-bookmarks-tab') renderStudentBookmarks();
+            if(tabId === 'student-polls-tab') renderStudentPolls();
+            let sidebar = document.getElementById('student-sidebar');
+            let overlay = document.getElementById('student-overlay');
+            if(sidebar.classList.contains('active')) { sidebar.classList.remove('active'); overlay.classList.remove('active'); }
+        }
+
+        function getEmbedUrl(url) {
+            if (url.includes('youtube.com/watch?v=')) return url.replace('watch?v=', 'embed/');
+            if (url.includes('youtu.be/')) return url.replace('youtu.be/', 'www.youtube.com/embed/');
+            return url;
+        }
+
+        // --- ADMIN DATA LOAD & ACTIONS ---
+        function loadAdminData() {
+            renderAdminBatches();
+            renderAdminLives();
+            renderAdminTests();
+            renderAdminBroadcasts();
+        }
+
+        function addNewBatch() {
+            const name = document.getElementById('batchNameInput').value;
+            const subject = document.getElementById('batchSubjectInput').value;
+            const price = document.getElementById('batchPriceInput').value;
+            if(!name) { alert('Enter batch name'); return; }
+
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            batches.push({ name, subject: subject || 'General', price: price || 'FREE', lectures: [], notes: [] });
+            localStorage.setItem('admin_batches', JSON.stringify(batches));
+
+            document.getElementById('batchNameInput').value = '';
+            document.getElementById('batchSubjectInput').value = '';
+            document.getElementById('batchPriceInput').value = '';
+            alert('Batch Published!');
+            switchAdminTab('tab-batches-list');
+            renderAdminBatches();
+        }
+
+        function renderAdminBatches() {
+            const container = document.getElementById('adminBatchesContainer');
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            if(batches.length === 0) { container.innerHTML = `<div class="empty-text">No batches found.</div>`; return; }
+            container.innerHTML = '';
+            batches.forEach((b, index) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">🎓 ${b.name}</div>
+                        <div class="card-sub">Subject: ${b.subject} | Price: ${b.price}</div>
+                        <div class="action-btns">
+                            <button class="btn-manage" onclick="openAdminBatchDetail(${index})">📁 Manage Content</button>
+                            <button class="delete-btn" onclick="deleteBatch(${index})">Delete</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function deleteBatch(index) {
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            batches.splice(index, 1);
+            localStorage.setItem('admin_batches', JSON.stringify(batches));
+            renderAdminBatches();
+        }
+
+        function openAdminBatchDetail(index) {
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            const batch = batches[index];
+            document.getElementById('currentBatchIndex').value = index;
+            document.getElementById('detailBatchTitle').innerText = batch.name;
+            renderAdminBatchContent(batch);
+            switchAdminTab('tab-batch-detail');
+        }
+
+        function addLectureToBatch() {
+            const index = document.getElementById('currentBatchIndex').value;
+            const title = document.getElementById('lecTitleInput').value;
+            const link = document.getElementById('lecLinkInput').value;
+            if(!title || !link) { alert('Fill lecture details'); return; }
+
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            batches[index].lectures.push({ title, link });
+            localStorage.setItem('admin_batches', JSON.stringify(batches));
+            document.getElementById('lecTitleInput').value = '';
+            document.getElementById('lecLinkInput').value = '';
+            alert('Video Added!');
+            renderAdminBatchContent(batches[index]);
+        }
+
+        function addNoteToBatch() {
+            const index = document.getElementById('currentBatchIndex').value;
+            const title = document.getElementById('noteTitleInput').value;
+            const link = document.getElementById('noteLinkInput').value;
+            if(!title) { alert('Enter note title'); return; }
+
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            batches[index].notes.push({ title, link: link || '#' });
+            localStorage.setItem('admin_batches', JSON.stringify(batches));
+            document.getElementById('noteTitleInput').value = '';
+            document.getElementById('noteLinkInput').value = '';
+            alert('Notes Added!');
+            renderAdminBatchContent(batches[index]);
+        }
+
+        function renderAdminBatchContent(batch) {
+            const container = document.getElementById('adminBatchContentContainer');
+            let html = '';
+            if(batch.lectures) {
+                batch.lectures.forEach(l => {
+                    let player = l.link.includes('.mp4') ? `<video controls><source src="${l.link}"></video>` : `<iframe src="${getEmbedUrl(l.link)}" allowfullscreen></iframe>`;
+                    html += `<div class="card"><div class="card-title">${l.title}</div><div class="video-player">${player}</div></div>`;
+                });
+            }
+            if(batch.notes) {
+                batch.notes.forEach(n => {
+                    html += `<div class="card"><div class="card-title">${n.title}</div><a href="${n.link}" target="_blank">View PDF</a></div>`;
+                });
+            }
+            container.innerHTML = html || `<div class="empty-text">No content added yet.</div>`;
+        }
+
+        // Live Classes Admin
+        function addNewLive() {
+            const title = document.getElementById('liveTitleInput').value;
+            const time = document.getElementById('liveTimeInput').value;
+            const link = document.getElementById('liveLinkInput').value;
+            if(!title) { alert('Enter title'); return; }
+
+            let lives = JSON.parse(localStorage.getItem('admin_lives')) || [];
+            lives.push({ title, time: time || 'Soon', link: link || '#' });
+            localStorage.setItem('admin_lives', JSON.stringify(lives));
+            document.getElementById('liveTitleInput').value = '';
+            document.getElementById('liveTimeInput').value = '';
+            document.getElementById('liveLinkInput').value = '';
+            alert('Live Scheduled!');
+            renderAdminLives();
+        }
+
+        function renderAdminLives() {
+            const container = document.getElementById('adminLiveContainer');
+            let lives = JSON.parse(localStorage.getItem('admin_lives')) || [];
+            container.innerHTML = lives.length === 0 ? `<div class="empty-text">No live classes.</div>` : '';
+            lives.forEach((l, i) => {
+                container.innerHTML += `<div class="card"><button class="delete-btn" style="float:right;" onclick="deleteLive(${i})">Delete</button><div class="card-title" style="color:#dc2626;">🔴 ${l.title}</div><div class="card-sub">Time: ${l.time}</div></div>`;
+            });
+        }
+
+        function deleteLive(i) {
+            let lives = JSON.parse(localStorage.getItem('admin_lives')) || [];
+            lives.splice(i, 1);
+            localStorage.setItem('admin_lives', JSON.stringify(lives));
+            renderAdminLives();
+        }
+
+        // Test Series Admin
+        function addNewTest() {
+            const title = document.getElementById('testTitleInput').value;
+            const q = document.getElementById('qText').value;
+            const optA = document.getElementById('qOptA').value;
+            const optB = document.getElementById('qOptB').value;
+            const optC = document.getElementById('qOptC').value;
+            const optD = document.getElementById('qOptD').value;
+            const correct = document.getElementById('qCorrect').value.toUpperCase();
+
+            if(!title || !q) { alert('Enter test title and question'); return; }
+
+            let tests = JSON.parse(localStorage.getItem('admin_tests')) || [];
+            let existingTest = tests.find(t => t.title === title);
+            
+            let questionObj = { q, options: {A: optA, B: optB, C: optC, D: optD}, correct: correct || 'A' };
+
+            if(existingTest) {
+                existingTest.questions.push(questionObj);
+            } else {
+                tests.push({ title, questions: [questionObj] });
+            }
+
+            localStorage.setItem('admin_tests', JSON.stringify(tests));
+            document.getElementById('qText').value = '';
+            document.getElementById('qOptA').value = '';
+            document.getElementById('qOptB').value = '';
+            document.getElementById('qOptC').value = '';
+            document.getElementById('qOptD').value = '';
+            alert('Question added to Test Series!');
+            renderAdminTests();
+        }
+
+        function renderAdminTests() {
+            const container = document.getElementById('adminTestContainer');
+            let tests = JSON.parse(localStorage.getItem('admin_tests')) || [];
+            container.innerHTML = tests.length === 0 ? `<div class="empty-text">No tests created.</div>` : '';
+            tests.forEach((t, i) => {
+                container.innerHTML += `<div class="card"><button class="delete-btn" style="float:right;" onclick="deleteTest(${i})">Delete</button><div class="card-title">📝 ${t.title}</div><div class="card-sub">Total Questions: ${t.questions.length}</div></div>`;
+            });
+        }
+
+        function deleteTest(i) {
+            let tests = JSON.parse(localStorage.getItem('admin_tests')) || [];
+            tests.splice(i, 1);
+            localStorage.setItem('admin_tests', JSON.stringify(tests));
+            renderAdminTests();
+        }
+
+        // Announcement Admin
+        function postAnnouncement() {
+            const text = document.getElementById('broadcastInput').value;
+            if(!text) { alert('Enter announcement text'); return; }
+            localStorage.setItem('vidya_announcement', text);
+            document.getElementById('broadcastInput').value = '';
+            alert('Announcement Broadcasted!');
+            renderAdminBroadcasts();
+        }
+
+        function renderAdminBroadcasts() {
+            const container = document.getElementById('adminBroadcastContainer');
+            let current = localStorage.getItem('vidya_announcement');
+            container.innerHTML = current ? `<div class="card"><div class="card-title">📢 Active Announcement</div><div class="card-sub">${current}</div></div>` : `<div class="empty-text">No active announcement.</div>`;
+        }
+
+        // Doubts Admin
+        function renderAdminDoubts() {
+            const container = document.getElementById('adminDoubtsContainer');
+            let doubts = JSON.parse(localStorage.getItem('vidya_doubts')) || [];
+            if(doubts.length === 0) { container.innerHTML = `<div class="empty-text">No doubts posted yet.</div>`; return; }
+            container.innerHTML = '';
+            doubts.forEach((d, idx) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">👤 ${d.student} asked:</div>
+                        <div style="font-size:15px; margin-bottom:10px;">${d.question}</div>
+                        <div class="card-sub">Answer: <b>${d.answer || 'Not answered yet'}</b></div>
+                        <div style="display:flex; gap:10px; margin-top:10px;">
+                            <input type="text" id="reply_${idx}" placeholder="Type reply..." style="padding:8px; border:1px solid #cbd5e1; border-radius:6px; flex:1;">
+                            <button class="btn-manage" onclick="replyDoubt(${idx})">Send Reply</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function replyDoubt(idx) {
+            let replyText = document.getElementById(`reply_${idx}`).value;
+            if(!replyText) return;
+            let doubts = JSON.parse(localStorage.getItem('vidya_doubts')) || [];
+            doubts[idx].answer = replyText;
+            localStorage.setItem('vidya_doubts', JSON.stringify(doubts));
+            renderAdminDoubts();
+        }
+
+        // Polls Admin
+        function addNewPoll() {
+            const question = document.getElementById('pollQuestionInput').value;
+            const opt1 = document.getElementById('pollOpt1').value;
+            const opt2 = document.getElementById('pollOpt2').value;
+            const opt3 = document.getElementById('pollOpt3').value;
+            if(!question || !opt1 || !opt2) { alert('Enter question and at least 2 options'); return; }
+
+            let polls = JSON.parse(localStorage.getItem('vidya_polls')) || [];
+            polls.push({
+                question,
+                options: [opt1, opt2, opt3].filter(Boolean),
+                votes: [0, 0, 0].slice(0, [opt1, opt2, opt3].filter(Boolean).length),
+                votedUsers: []
+            });
+            localStorage.setItem('vidya_polls', JSON.stringify(polls));
+            document.getElementById('pollQuestionInput').value = '';
+            document.getElementById('pollOpt1').value = '';
+            document.getElementById('pollOpt2').value = '';
+            document.getElementById('pollOpt3').value = '';
+            alert('Poll Published!');
+            renderAdminPolls();
+        }
+
+        function renderAdminPolls() {
+            const container = document.getElementById('adminPollsContainer');
+            let polls = JSON.parse(localStorage.getItem('vidya_polls')) || [];
+            if(polls.length === 0) { container.innerHTML = `<div class="empty-text">No active polls.</div>`; return; }
+            container.innerHTML = '';
+            polls.forEach((p, idx) => {
+                let totalVotes = p.votes.reduce((a, b) => a + b, 0);
+                let optsHtml = '';
+                p.options.forEach((opt, oIdx) => {
+                    optsHtml += `<div style="font-size:13px; margin-top:4px;">${opt}: <b>${p.votes[oIdx]} votes</b></div>`;
+                });
+                container.innerHTML += `
+                    <div class="card">
+                        <button class="delete-btn" style="float:right;" onclick="deletePoll(${idx})">Delete</button>
+                        <div class="card-title">📊 ${p.question}</div>
+                        ${optsHtml}
+                        <div class="card-sub" style="margin-top:8px;">Total Votes: ${totalVotes}</div>
+                    </div>`;
+            });
+        }
+
+        function deletePoll(idx) {
+            let polls = JSON.parse(localStorage.getItem('vidya_polls')) || [];
+            polls.splice(idx, 1);
+            localStorage.setItem('vidya_polls', JSON.stringify(polls));
+            renderAdminPolls();
+        }
+
+
+        // --- STUDENT DATA LOAD & ACTIONS ---
+        function loadStudentData() {
+            renderStudentBatches();
+            renderStudentLives();
+            renderStudentTests();
+            checkStudentAnnouncement();
+        }
+
+        function checkStudentAnnouncement() {
+            let announcement = localStorage.getItem('vidya_announcement');
+            let banner = document.getElementById('studentAnnouncementBanner');
+            if(announcement) {
+                banner.innerText = "📢 ANNOUNCEMENT: " + announcement;
+                banner.style.display = 'block';
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        function renderStudentBatches() {
+            const container = document.getElementById('studentBatchesContainer');
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            if(batches.length === 0) { container.innerHTML = `<div class="empty-text">No batches available.</div>`; return; }
+            container.innerHTML = '';
+            batches.forEach((b, index) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">🎓 ${b.name}</div>
+                        <div class="card-sub">Subject: ${b.subject} | Price: <span style="color:#16a34a; font-weight:bold;">${b.price}</span></div>
+                        <button class="form-btn" style="margin-top:10px;" onclick="openStudentBatch(${index})">Open Batch</button>
+                    </div>`;
+            });
+        }
+
+        function openStudentBatch(index) {
+            let batches = JSON.parse(localStorage.getItem('admin_batches')) || [];
+            const batch = batches[index];
+            document.getElementById('studentBatchTitle').innerText = batch.name;
+            const container = document.getElementById('studentBatchContentContainer');
+            let html = '';
+
+            let bookmarks = JSON.parse(localStorage.getItem('vidya_bookmarks')) || [];
+
+            if(batch.lectures) {
+                batch.lectures.forEach(l => {
+                    let isBookmarked = bookmarks.some(b => b.title === l.title && b.link === l.link);
+                    let starIcon = isBookmarked ? '⭐' : '☆';
+                    let player = l.link.includes('.mp4') ? `<video controls><source src="${l.link}"></video>` : `<iframe src="${getEmbedUrl(l.link)}" allowfullscreen></iframe>`;
+                    html += `
+                        <div class="card">
+                            <button class="bookmark-btn" onclick="toggleBookmark('${l.title}', '${l.link}', 'video')">${starIcon}</button>
+                            <div class="card-title">${l.title}</div>
+                            <div class="video-player">${player}</div>
+                        </div>`;
+                });
+            }
+            if(batch.notes) {
+                batch.notes.forEach(n => {
+                    let isBookmarked = bookmarks.some(b => b.title === n.title && b.link === n.link);
+                    let starIcon = isBookmarked ? '⭐' : '☆';
+                    html += `
+                        <div class="card">
+                            <button class="bookmark-btn" onclick="toggleBookmark('${n.title}', '${n.link}', 'note')">${starIcon}</button>
+                            <div class="card-title">${n.title}</div>
+                            <a href="${n.link}" target="_blank" style="color:#16a34a; font-weight:600;">Download PDF ➔</a>
+                        </div>`;
+                });
+            }
+            container.innerHTML = html || `<div class="empty-text">Content coming soon!</div>`;
+            switchStudentTab('student-batch-view');
+        }
+
+        // Bookmarks Engine
+        function toggleBookmark(title, link, type) {
+            let bookmarks = JSON.parse(localStorage.getItem('vidya_bookmarks')) || [];
+            let existingIdx = bookmarks.findIndex(b => b.title === title && b.link === link);
+            if(existingIdx >= 0) {
+                bookmarks.splice(existingIdx, 1);
+                alert('Removed from Bookmarks');
+            } else {
+                bookmarks.push({ title, link, type });
+                alert('Saved to Bookmarks!');
+            }
+            localStorage.setItem('vidya_bookmarks', JSON.stringify(bookmarks));
+            // Re-render current batch or bookmarks view depending on where it was triggered
+            if(!document.getElementById('student-batch-view').classList.contains('hidden')) {
+                // Refresh batch view view
+                // We can find which batch was open, let's keep it simple by just updating icons or re-opening
+            }
+            if(!document.getElementById('student-bookmarks-tab').classList.contains('hidden')) {
+                renderStudentBookmarks();
+            }
+        }
+
+        function renderStudentBookmarks() {
+            const container = document.getElementById('studentBookmarksContainer');
+            let bookmarks = JSON.parse(localStorage.getItem('vidya_bookmarks')) || [];
+            if(bookmarks.length === 0) { container.innerHTML = `<div class="empty-text">No bookmarks saved yet. Click the star icon on any lecture or note!</div>`; return; }
+            container.innerHTML = '';
+            bookmarks.forEach(b => {
+                if(b.type === 'video') {
+                    let player = b.link.includes('.mp4') ? `<video controls><source src="${b.link}"></video>` : `<iframe src="${getEmbedUrl(b.link)}" allowfullscreen></iframe>`;
+                    container.innerHTML += `<div class="card"><button class="bookmark-btn" onclick="toggleBookmark('${b.title}', '${b.link}', 'video'); renderStudentBookmarks();">⭐</button><div class="card-title">🎬 ${b.title}</div><div class="video-player">${player}</div></div>`;
+                } else {
+                    container.innerHTML += `<div class="card"><button class="bookmark-btn" onclick="toggleBookmark('${b.title}', '${b.link}', 'note'); renderStudentBookmarks();">⭐</button><div class="card-title">📄 ${b.title}</div><a href="${b.link}" target="_blank" style="color:#16a34a; font-weight:600;">Download PDF ➔</a></div>`;
+                }
+            });
+        }
+
+        function renderStudentLives() {
+            const container = document.getElementById('studentLiveContainer');
+            let lives = JSON.parse(localStorage.getItem('admin_lives')) || [];
+            container.innerHTML = lives.length === 0 ? `<div class="empty-text">No live classes scheduled.</div>` : '';
+            lives.forEach(l => {
+                let player = l.link.includes('.mp4') ? `<video controls><source src="${l.link}"></video>` : `<iframe src="${getEmbedUrl(l.link)}" allowfullscreen></iframe>`;
+                container.innerHTML += `<div class="card"><div class="card-title" style="color:#dc2626;">🔴 ${l.title}</div><div class="card-sub">Timing: ${l.time}</div><div class="video-player">${player}</div></div>`;
+            });
+        }
+
+        function renderStudentTests() {
+            const container = document.getElementById('studentTestContainer');
+            let tests = JSON.parse(localStorage.getItem('admin_tests')) || [];
+            container.innerHTML = tests.length === 0 ? `<div class="empty-text">No active tests.</div>` : '';
+            tests.forEach((t, index) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">📝 ${t.title}</div>
+                        <div class="card-sub">Questions: ${t.questions.length}</div>
+                        <button class="form-btn" style="background:#7c3aed; margin-top:10px;" onclick="startQuiz(${index})">Start Quiz</button>
+                    </div>`;
+            });
+        }
+
+        // Quiz Engine & Score Tracker Integration
+        let activeQuizTitle = '';
+        function startQuiz(testIndex) {
+            let tests = JSON.parse(localStorage.getItem('admin_tests')) || [];
+            let test = tests[testIndex];
+            activeQuizTitle = test.title;
+            document.getElementById('quizPlayTitle').innerText = test.title;
+            
+            let qBox = document.getElementById('quizQuestionBox');
+            let qHtml = '';
+
+            test.questions.forEach((item, qIdx) => {
+                qHtml += `
+                    <div class="card" style="margin-bottom:20px;">
+                        <div class="card-title">Q${qIdx+1}: ${item.q}</div>
+                        <div style="margin: 10px 0; display:flex; flex-direction:column; gap:8px;">
+                            <label><input type="radio" name="q_${qIdx}" value="A"> A) ${item.options.A}</label>
+                            <label><input type="radio" name="q_${qIdx}" value="B"> B) ${item.options.B}</label>
+                            <label><input type="radio" name="q_${qIdx}" value="C"> C) ${item.options.C}</label>
+                            <label><input type="radio" name="q_${qIdx}" value="D"> D) ${item.options.D}</label>
+                        </div>
+                    </div>`;
+            });
+
+            qHtml += `<button class="form-btn" style="background:#16a34a; margin-bottom:30px;" onclick='submitQuiz(${JSON.stringify(test.questions)})'>Submit Quiz</button>`;
+            qBox.innerHTML = qHtml;
+            switchStudentTab('student-quiz-play');
+        }
+
+        function submitQuiz(questions) {
+            let score = 0;
+            questions.forEach((item, qIdx) => {
+                let selected = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+                if(selected && selected.value === item.correct) {
+                    score++;
+                }
+            });
+
+            let studentName = localStorage.getItem('current_student') || 'Student';
+            let history = JSON.parse(localStorage.getItem('vidya_scores')) || [];
+            history.push({ student: studentName, test: activeQuizTitle, score: score, total: questions.length, date: new Date().toLocaleDateString() });
+            localStorage.setItem('vidya_scores', JSON.stringify(history));
+
+            alert(`Quiz Submitted Successfully!\nYour Score: ${score} / ${questions.length}`);
+            switchStudentTab('student-test-tab');
+        }
+
+        function renderStudentProgress() {
+            const container = document.getElementById('studentProgressContainer');
+            let studentName = localStorage.getItem('current_student') || 'Student';
+            let history = JSON.parse(localStorage.getItem('vidya_scores')) || [];
+            let myScores = history.filter(h => h.student === studentName);
+
+            if(myScores.length === 0) { container.innerHTML = `<div class="empty-text">No test attempts recorded yet. Take a quiz to see your score!</div>`; return; }
+            container.innerHTML = '';
+            myScores.forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">📝 ${item.test}</div>
+                        <div class="card-sub">Date: ${item.date}</div>
+                        <div style="font-size: 16px; font-weight: bold; color: #16a34a; margin-top: 5px;">Score: ${item.score} / ${item.total}</div>
+                    </div>`;
+            });
+        }
+
+        // Student Doubts
+        function submitDoubt() {
+            const question = document.getElementById('studentDoubtInput').value;
+            if(!question) { alert('Please enter your doubt'); return; }
+            let studentName = localStorage.getItem('current_student') || 'Student';
+
+            let doubts = JSON.parse(localStorage.getItem('vidya_doubts')) || [];
+            doubts.push({ student: studentName, question: question, answer: null });
+            localStorage.setItem('vidya_doubts', JSON.stringify(doubts));
+
+            document.getElementById('studentDoubtInput').value = '';
+            alert('Doubt posted successfully!');
+            renderStudentDoubts();
+        }
+
+        function renderStudentDoubts() {
+            const container = document.getElementById('studentDoubtsContainer');
+            let doubts = JSON.parse(localStorage.getItem('vidya_doubts')) || [];
+            if(doubts.length === 0) { container.innerHTML = `<div class="empty-text">No doubts discussed yet.</div>`; return; }
+            container.innerHTML = '';
+            doubts.forEach(d => {
+                let ansBox = d.answer ? `<div style="background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; margin-top: 8px;"><b>Admin Reply:</b> ${d.answer}</div>` : `<div style="color: #ca8a04; margin-top: 8px; font-size: 13px;">⏳ Waiting for admin reply...</div>`;
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title" style="font-size: 14px; color: #64748b;">Asked by: ${d.student}</div>
+                        <div style="font-size: 15px; font-weight: 600; margin-top: 4px;">${d.question}</div>
+                        ${ansBox}
+                    </div>`;
+            });
+        }
+
+        // --- STUDY TIMER ENGINE ---
+        let timerInterval = null;
+        let timeLeft = 25 * 60;
+        let isRunning = false;
+
+        function updateTimerDisplay() {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timerDisplay').innerText = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function startTimer() {
+            if(isRunning) return;
+            isRunning = true;
+            timerInterval = setInterval(() => {
+                if(timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    alert('Pomodoro Focus Session Completed! Take a 5 min break.');
+                    let count = parseInt(localStorage.getItem('vidya_sessions') || '0') + 1;
+                    localStorage.setItem('vidya_sessions', count);
+                    document.getElementById('sessionCount').innerText = count;
+                    timeLeft = 25 * 60;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            timeLeft = 25 * 60;
+            updateTimerDisplay();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let sessions = localStorage.getItem('vidya_sessions') || '0';
+            let el = document.getElementById('sessionCount');
+            if(el) el.innerText = sessions;
+        });
+
+        // --- STUDENT POLLS ENGINE ---
+        function renderStudentPolls() {
+            const container = document.getElementById('studentPollsContainer');
+            let polls = JSON.parse(localStorage.getItem('vidya_polls')) || [];
+            let studentName = localStorage.getItem('current_student') || 'Student';
+
+            if(polls.length === 0) { container.innerHTML = `<div class="empty-text">No active polls right now.</div>`; return; }
+            container.innerHTML = '';
+            polls.forEach((p, pIdx) => {
+                let hasVoted = p.votedUsers && p.votedUsers.includes(studentName);
+                let totalVotes = p.votes.reduce((a, b) => a + b, 0);
+                let htmlOpts = '';
+
+                p.options.forEach((opt, oIdx) => {
+                    let percent = totalVotes > 0 ? Math.round((p.votes[oIdx] / totalVotes) * 100) : 0;
+                    if(hasVoted) {
+                        htmlOpts += `
+                            <div style="margin-top: 8px;">
+                                <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:2px;">
+                                    <span>${opt}</span><span><b>${percent}%</b> (${p.votes[oIdx]} votes)</span>
+                                </div>
+                                <div style="background:#e2e8f0; height:8px; border-radius:4px; overflow:hidden;">
+                                    <div style="background:#2563eb; width:${percent}%; height:100%;"></div>
+                                </div>
+                            </div>`;
+                    } else {
+                        htmlOpts += `<button class="form-btn" style="background:#f1f5f9; color:#1e293b; margin-top:8px; text-align:left;" onclick="votePoll(${pIdx}, ${oIdx})">${opt}</button>`;
+                    }
+                });
+
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-title">📊 ${p.question}</div>
+                        ${htmlOpts}
+                        <div class="card-sub" style="margin-top:10px;">Total Votes: ${totalVotes} ${hasVoted ? '• (You Voted)' : ''}</div>
+                    </div>`;
+            });
+        }
+
+        function votePoll(pIdx, oIdx) {
+            let polls = JSON.parse(localStorage.getItem('vidya_polls')) || [];
+            let studentName = localStorage.getItem('current_student') || 'Student';
+            
+            if(!polls[pIdx].votedUsers) polls[pIdx].votedUsers = [];
+            if(polls[pIdx].votedUsers.includes(studentName)) { alert('You have already voted!'); return; }
+
+            polls[pIdx].votes[oIdx]++;
+            polls[pIdx].votedUsers.push(studentName);
+            localStorage.setItem('vidya_polls', JSON.stringify(polls));
+            renderStudentPolls();
+        }
+    </script>
+  <script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .catch(error => console.log('Service Worker Error:', error));
+    });
+}
+    </script>
+</body>
+</html>
